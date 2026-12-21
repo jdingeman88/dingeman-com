@@ -1,0 +1,56 @@
+{
+  "brand": "Dingeman",
+  "tagline": "Personal home for John Dingeman — family roots, Detroit baseball, and the long game of card collecting.",
+  "heroSupport": "Cards, checklists, and tools I actually use — with TigerVault as the collection HQ.",
+  "about": {
+    "title": "Collector first",
+    "body": "dingeman.com started as a family site. Today it is a personal home page: a place to share the hobby, point at useful card resources, and open TigerVault when it is time to work the collection."
+  },
+  "tigervault": {
+    "title": "TigerVault",
+    "body": "My Detroit Tigers card collection tracker — identify, organize, and review the vault.",
+    "href": "https://tigervaultpro.dingeman.com",
+    "cta": "Open TigerVault"
+  },
+  "resourcesTitle": "Links & resources",
+  "resourcesIntro": "Official team site plus card companies, databases, pricing tools, and marketplaces.",
+  "resources": [
+    {
+      "name": "Detroit Tigers",
+      "blurb": "Official team site — news, roster, and schedule.",
+      "href": "https://www.mlb.com/tigers",
+      "group": "Team"
+    },
+    {
+      "name": "Topps",
+      "blurb": "Flagship baseball card products and releases.",
+      "href": "https://www.topps.com",
+      "group": "Cards"
+    },
+    {
+      "name": "Trading Card Database",
+      "blurb": "Set checklists and card lookups (TCDB).",
+      "href": "https://www.tcdb.com",
+      "group": "Database"
+    },
+    {
+      "name": "Card Ladder",
+      "blurb": "Market comps and pricing tools for singles.",
+      "href": "https://www.cardladder.com",
+      "group": "Pricing"
+    },
+    {
+      "name": "eBay",
+      "blurb": "Marketplace for buying and selling cards.",
+      "href": "https://www.ebay.com/b/Baseball-Trading-Cards/213/bn_7116490578",
+      "group": "Marketplace"
+    },
+    {
+      "name": "Beckett",
+      "blurb": "Price guides, grading, and hobby coverage.",
+      "href": "https://www.beckett.com",
+      "group": "Guides"
+    }
+  ],
+  "footerNote": "Independent personal site. Not affiliated with MLB, the Detroit Tigers, or the linked companies."
+}
