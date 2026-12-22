@@ -9,7 +9,8 @@ Help edit the homepage: copy, CTAs, the press story, and the Links /
 Resources list. Prefer updating `content/homepage.json`. Keep TigerVault
 featured as the primary product CTA without turning the whole site into
 the app. Keep the Detroit News, Fox 2, and Topps Ripped story links unless
-John asks to change them. When editing TigerVault copy, keep it collector-
+John asks to change them. The childhood drugstore in the Fox 2 quote is
+Dunchock’s, on 7 Mile just west of Telegraph. Do not change it to Don’s. When editing TigerVault copy, keep it collector-
 first: built for a personal Tigers collection, with commercialization still
 in progress. Do not name competing collector apps, and do not attack other
 products.
