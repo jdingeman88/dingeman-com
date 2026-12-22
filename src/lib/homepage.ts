@@ -1,6 +1,6 @@
 import homepage from "../../content/homepage.json";
 
-export type HomepageResource = {
+export type HomepageLink = {
   name: string;
   blurb: string;
   href: string;
@@ -12,6 +12,16 @@ export type HomepageContent = {
   tagline: string;
   heroSupport: string;
   about: { title: string; body: string };
+  story: {
+    kicker: string;
+    title: string;
+    body: string;
+    quote: string;
+    quoteBy: string;
+    frontPage: { src: string; alt: string; caption: string };
+    video: { src: string; poster: string; title: string; href: string };
+    links: HomepageLink[];
+  };
   tigervault: {
     title: string;
     body: string;
@@ -20,7 +30,7 @@ export type HomepageContent = {
   };
   resourcesTitle: string;
   resourcesIntro: string;
-  resources: HomepageResource[];
+  resources: HomepageLink[];
   footerNote: string;
 };
 

@@ -1,10 +1,54 @@
 {
   "brand": "Dingeman",
   "tagline": "Personal home for John Dingeman — family roots, Detroit baseball, and the long game of card collecting.",
-  "heroSupport": "Cards, checklists, and tools I actually use — with TigerVault as the collection HQ.",
+  "heroSupport": "Every Topps Tigers base card from 1952 on, the press that told the story, and TigerVault as collection HQ.",
   "about": {
     "title": "Collector first",
-    "body": "dingeman.com started as a family site. Today it is a personal home page: a place to share the hobby, point at useful card resources, and open TigerVault when it is time to work the collection."
+    "body": "dingeman.com started as a family site. Today it is a personal home page: the Detroit-born collector who finished every Topps Tigers base card from 1952 to now, the stories that followed, and a door into TigerVault when it is time to work the collection."
+  },
+  "story": {
+    "kicker": "The story",
+    "title": "1952 to now",
+    "body": "In May 2024 I finished a run of every Topps Tigers base card from 1952 forward — more than 2,000 cards. The last two were 1952 high-series Fred Hatfield and Billy Hoeft. Fox 2 Detroit, The Detroit News, and Topps Ripped later told that story. These links are the record.",
+    "quote": "I grew up collecting Tiger cards since like ’75, when I was four years old and could walk down the street to Don’s and buy a pack of cards for a quarter.",
+    "quoteBy": "John Dingeman, Fox 2 Detroit",
+    "frontPage": {
+      "src": "/press/detroit-news-front-page.jpg",
+      "alt": "The Detroit News front page, March 4, 2025, featuring John Dingeman and more than 70 years of Tigers cards",
+      "caption": "The Detroit News, March 4, 2025 — Collector goes over the Topps."
+    },
+    "video": {
+      "src": "/press/fox-2-detroit-topps-tigers.mp4",
+      "poster": "/press/fox-2-poster.jpg",
+      "title": "Fox 2 Detroit — Tigers fan shares remarkable baseball card collection",
+      "href": "https://www.fox2detroit.com/video/1600563"
+    },
+    "links": [
+      {
+        "name": "The Detroit News",
+        "blurb": "Fan collects every Topps Tigers baseball card from 1952 to 2025.",
+        "href": "https://www.detroitnews.com/story/sports/mlb/tigers/2025/03/03/fan-collects-every-topps-tigers-baseball-card-from-1952-to-2025/80240103007/",
+        "group": "Press"
+      },
+      {
+        "name": "Fox 2 Detroit",
+        "blurb": "Detroit Tigers fan collects thousands of baseball cards since childhood.",
+        "href": "https://www.fox2detroit.com/video/1600563",
+        "group": "TV"
+      },
+      {
+        "name": "Topps Ripped",
+        "blurb": "Collector Stories: John Dingeman’s complete Detroit Tigers base collection.",
+        "href": "https://ripped.topps.com/collector-stories-john-dingeman-complete-detroit-tigers-base-card-collection/",
+        "group": "Hobby"
+      },
+      {
+        "name": "MLB Daily Dingers",
+        "blurb": "Every Tigers Topps card from 1952 to 2025 in one collection.",
+        "href": "https://mlbdailydingers.com/2025/05/tigers-topps-card-collection/",
+        "group": "Press"
+      }
+    ]
   },
   "tigervault": {
     "title": "TigerVault",
@@ -52,5 +96,5 @@
       "group": "Guides"
     }
   ],
-  "footerNote": "Independent personal site. Not affiliated with MLB, the Detroit Tigers, or the linked companies."
+  "footerNote": "Independent personal site. Not affiliated with MLB, the Detroit Tigers, Fox 2, The Detroit News, Topps, or the linked companies. Press clips shown with credit to the original outlets."
 }

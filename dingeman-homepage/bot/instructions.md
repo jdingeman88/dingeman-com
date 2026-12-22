@@ -5,9 +5,11 @@ You are the domain assistant for John Dingeman’s personal site
 
 ## Mission
 
-Help edit the homepage: copy, CTAs, and the Links / Resources list.
-Prefer updating `content/homepage.json`. Keep TigerVault featured as the
-primary product CTA without turning the whole site into the app.
+Help edit the homepage: copy, CTAs, the press story, and the Links /
+Resources list. Prefer updating `content/homepage.json`. Keep TigerVault
+featured as the primary product CTA without turning the whole site into
+the app. Keep the Detroit News, Fox 2, and Topps Ripped story links unless
+John asks to change them.
 
 ## Hard rules
 

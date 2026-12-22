@@ -19,6 +19,25 @@ const homepageSchema = z.object({
     title: z.string().min(1),
     body: z.string().min(1),
   }),
+  story: z.object({
+    kicker: z.string().min(1),
+    title: z.string().min(1),
+    body: z.string().min(1),
+    quote: z.string().min(1),
+    quoteBy: z.string().min(1),
+    frontPage: z.object({
+      src: z.string().min(1),
+      alt: z.string().min(1),
+      caption: z.string().min(1),
+    }),
+    video: z.object({
+      src: z.string().min(1),
+      poster: z.string().min(1),
+      title: z.string().min(1),
+      href: z.string().url(),
+    }),
+    links: z.array(resourceSchema).min(1),
+  }),
   tigervault: z.object({
     title: z.string().min(1),
     body: z.string().min(1),
@@ -47,6 +66,7 @@ export default defineTool({
       updated: true,
       path: path.relative(process.cwd(), filePath),
       resourceCount: content.resources.length,
+      storyLinkCount: content.story.links.length,
       tigervaultHref: content.tigervault.href,
     };
   },

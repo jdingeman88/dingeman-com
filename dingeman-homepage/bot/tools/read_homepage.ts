@@ -4,20 +4,32 @@ import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
 import { homepageContentPath } from "../lib/paths";
 
+type HomepageLink = {
+  name: string;
+  blurb: string;
+  href: string;
+  group: string;
+};
+
 type HomepageJson = {
   brand: string;
   tagline: string;
   heroSupport: string;
   about: { title: string; body: string };
+  story: {
+    kicker: string;
+    title: string;
+    body: string;
+    quote: string;
+    quoteBy: string;
+    frontPage: { src: string; alt: string; caption: string };
+    video: { src: string; poster: string; title: string; href: string };
+    links: HomepageLink[];
+  };
   tigervault: { title: string; body: string; href: string; cta: string };
   resourcesTitle: string;
   resourcesIntro: string;
-  resources: Array<{
-    name: string;
-    blurb: string;
-    href: string;
-    group: string;
-  }>;
+  resources: HomepageLink[];
   footerNote: string;
 };
 
