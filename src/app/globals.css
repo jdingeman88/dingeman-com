@@ -1,0 +1,49 @@
+:root {
+  --ink: #0c1218;
+  --ink-soft: #1a2430;
+  --paper: #e8e2d6;
+  --paper-dim: #cfc7b8;
+  --ember: #d4551a;
+  --ember-bright: #f06a28;
+  --steel: #7a8a9a;
+  --mist: rgba(232, 226, 214, 0.08);
+  --line: rgba(232, 226, 214, 0.16);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --font-display: var(--font-display), "Arial Black", sans-serif;
+  --font-body: var(--font-body), Georgia, serif;
+  --font-ui: var(--font-ui), "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--paper);
+  background: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
+}

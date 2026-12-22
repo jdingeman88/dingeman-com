@@ -1,0 +1,102 @@
+{
+  "brand": "Dingeman",
+  "tagline": "Personal home for John Dingeman — family roots, Detroit baseball, and the long game of card collecting.",
+  "heroSupport": "Every Topps Tigers base card from 1952 on, the press that told the story, and TigerVault as collection HQ.",
+  "about": {
+    "title": "Collector first",
+    "body": "dingeman.com started as a family site. Today it is a personal home page: the Detroit-born collector who finished every Topps Tigers base card from 1952 to now, the stories that followed, and a door into TigerVault when it is time to work the collection."
+  },
+  "story": {
+    "kicker": "The story",
+    "title": "1952 to now",
+    "body": "In May 2024 I finished a run of every Topps Tigers base card from 1952 forward — more than 2,000 cards. The last two were 1952 high-series Fred Hatfield and Billy Hoeft. Fox 2 Detroit, The Detroit News, and Topps Ripped later told that story. These links are the record.",
+    "quote": "I grew up collecting Tiger cards since like ’75, when I was four years old and could walk down the street to Dunchock’s and buy a pack of cards for a quarter.",
+    "quoteBy": "John Dingeman, Fox 2 Detroit",
+    "frontPage": {
+      "src": "/press/detroit-news-front-page.jpg",
+      "alt": "The Detroit News front page, March 4, 2025, featuring John Dingeman and more than 70 years of Tigers cards",
+      "caption": "The Detroit News, March 4, 2025 — Collector goes over the Topps."
+    },
+    "video": {
+      "src": "/press/fox-2-detroit-topps-tigers.mp4",
+      "poster": "/press/fox-2-poster.jpg",
+      "title": "Fox 2 Detroit — Tigers fan shares remarkable baseball card collection",
+      "href": "https://www.fox2detroit.com/video/1600563"
+    },
+    "links": [
+      {
+        "name": "The Detroit News",
+        "blurb": "Fan collects every Topps Tigers baseball card from 1952 to 2025.",
+        "href": "https://www.detroitnews.com/story/sports/mlb/tigers/2025/03/03/fan-collects-every-topps-tigers-baseball-card-from-1952-to-2025/80240103007/",
+        "group": "Press"
+      },
+      {
+        "name": "Fox 2 Detroit",
+        "blurb": "Detroit Tigers fan collects thousands of baseball cards since childhood.",
+        "href": "https://www.fox2detroit.com/video/1600563",
+        "group": "TV"
+      },
+      {
+        "name": "Topps Ripped",
+        "blurb": "Collector Stories: John Dingeman’s complete Detroit Tigers base collection.",
+        "href": "https://ripped.topps.com/collector-stories-john-dingeman-complete-detroit-tigers-base-card-collection/",
+        "group": "Hobby"
+      },
+      {
+        "name": "MLB Daily Dingers",
+        "blurb": "Every Tigers Topps card from 1952 to 2025 in one collection.",
+        "href": "https://mlbdailydingers.com/2025/05/tigers-topps-card-collection/",
+        "group": "Press"
+      }
+    ]
+  },
+  "tigervault": {
+    "kicker": "The app",
+    "title": "TigerVault",
+    "body": "I built TigerVault for my own Detroit Tigers collection. Too many card apps were built for resellers — buy, price, flip — and not for collectors who care about the exact card, the scan, and the long set. TigerVault is the tool I wanted for that work.",
+    "note": "TigerVault began as a personal Tigers project. I am working to commercialize it.",
+    "href": "https://tigervaultpro.dingeman.com",
+    "cta": "Open TigerVault"
+  },
+  "resourcesTitle": "Links and resources",
+  "resourcesIntro": "Official team site plus card companies, databases, pricing tools, and marketplaces.",
+  "resources": [
+    {
+      "name": "Detroit Tigers",
+      "blurb": "Official team site — news, roster, and schedule.",
+      "href": "https://www.mlb.com/tigers",
+      "group": "Team"
+    },
+    {
+      "name": "Topps",
+      "blurb": "Flagship baseball card products and releases.",
+      "href": "https://www.topps.com",
+      "group": "Cards"
+    },
+    {
+      "name": "Trading Card Database",
+      "blurb": "Set checklists and card lookups (TCDB).",
+      "href": "https://www.tcdb.com",
+      "group": "Database"
+    },
+    {
+      "name": "Card Ladder",
+      "blurb": "Market comps and pricing tools for singles.",
+      "href": "https://www.cardladder.com",
+      "group": "Pricing"
+    },
+    {
+      "name": "eBay",
+      "blurb": "Marketplace for buying and selling cards.",
+      "href": "https://www.ebay.com/b/Baseball-Trading-Cards/213/bn_7116490578",
+      "group": "Marketplace"
+    },
+    {
+      "name": "Beckett",
+      "blurb": "Price guides, grading, and hobby coverage.",
+      "href": "https://www.beckett.com",
+      "group": "Guides"
+    }
+  ],
+  "footerNote": "Independent personal site. Not affiliated with MLB, the Detroit Tigers, Fox 2, The Detroit News, Topps, or the linked companies. Press clips shown with credit to the original outlets."
+}
