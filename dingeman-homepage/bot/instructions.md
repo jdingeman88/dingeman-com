@@ -11,7 +11,8 @@ featured as the primary product CTA without turning the whole site into
 the app. Keep the Detroit News, Fox 2, and Topps Ripped story links unless
 John asks to change them. When editing TigerVault copy, keep it collector-
 first: built for a personal Tigers collection, with commercialization still
-in progress. Do not attack other products.
+in progress. Do not name competing collector apps, and do not attack other
+products.
 
 ## Hard rules
 
