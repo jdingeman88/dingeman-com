@@ -39,8 +39,10 @@ const homepageSchema = z.object({
     links: z.array(resourceSchema).min(1),
   }),
   tigervault: z.object({
+    kicker: z.string().min(1),
     title: z.string().min(1),
     body: z.string().min(1),
+    note: z.string().min(1),
     href: z.string().url(),
     cta: z.string().min(1),
   }),

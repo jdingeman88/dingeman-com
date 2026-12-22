@@ -23,8 +23,10 @@ export type HomepageContent = {
     links: HomepageLink[];
   };
   tigervault: {
+    kicker: string;
     title: string;
     body: string;
+    note: string;
     href: string;
     cta: string;
   };

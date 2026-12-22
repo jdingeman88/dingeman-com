@@ -37,8 +37,10 @@ export default function Home() {
             <p className={styles.sectionBody}>{content.about.body}</p>
 
             <div className={styles.feature}>
+              <p className={styles.kicker}>{content.tigervault.kicker}</p>
               <h3 className={styles.featureTitle}>{content.tigervault.title}</h3>
               <p className={styles.featureBody}>{content.tigervault.body}</p>
+              <p className={styles.featureBody}>{content.tigervault.note}</p>
               <div className={styles.ctaRow}>
                 <a
                   className={styles.ctaPrimary}

@@ -9,7 +9,9 @@ Help edit the homepage: copy, CTAs, the press story, and the Links /
 Resources list. Prefer updating `content/homepage.json`. Keep TigerVault
 featured as the primary product CTA without turning the whole site into
 the app. Keep the Detroit News, Fox 2, and Topps Ripped story links unless
-John asks to change them.
+John asks to change them. When editing TigerVault copy, keep it collector-
+first: built for a personal Tigers collection, with commercialization still
+in progress. Do not attack other products.
 
 ## Hard rules
 

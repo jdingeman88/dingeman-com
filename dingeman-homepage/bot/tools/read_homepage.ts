@@ -26,7 +26,14 @@ type HomepageJson = {
     video: { src: string; poster: string; title: string; href: string };
     links: HomepageLink[];
   };
-  tigervault: { title: string; body: string; href: string; cta: string };
+  tigervault: {
+    kicker: string;
+    title: string;
+    body: string;
+    note: string;
+    href: string;
+    cta: string;
+  };
   resourcesTitle: string;
   resourcesIntro: string;
   resources: HomepageLink[];
