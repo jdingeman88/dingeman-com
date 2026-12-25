@@ -6,8 +6,11 @@ Personal homepage for John Dingeman — collecting, Detroit Tigers cards, and us
 
 - Next.js site (this repo root)
 - Editable copy: `content/homepage.json`
+- View-only collection photo album: `/tigervaultalbum`
 - Agent SDK bot: `./dingeman-homepage` (playground + HTTP; proposes commits)
 - Publish path: GitHub → Vercel (see `docs/PUBLISH.md`)
+
+The homepage **Open TigerVault** button opens the photo album. Album pages read owned-card names and photos from TigerVault through a server-only read path. Cost, purchase price, and market value are never selected or shown. Local album data needs the names in `.env.example`.
 
 ## Develop
 
