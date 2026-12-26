@@ -46,11 +46,23 @@ async function readQuery<T extends QueryResultRow>(
   values: unknown[] = [],
 ): Promise<QueryResult<T>> {
   const client = await getPool().connect();
+  let discard = false;
   try {
-    await client.query("SET default_transaction_read_only = on");
-    return await client.query<T>(text, values);
+    // Keep the read-only flag inside this transaction. A session-level SET
+    // survives on the shared pooler and later blocks TigerVault saves.
+    await client.query("BEGIN READ ONLY");
+    const result = await client.query<T>(text, values);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {
+      discard = true;
+    }
+    throw error;
   } finally {
-    client.release();
+    client.release(discard);
   }
 }
 
