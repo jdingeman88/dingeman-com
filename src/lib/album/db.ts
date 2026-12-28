@@ -1,4 +1,7 @@
 import { Pool, type QueryResult, type QueryResultRow } from "pg";
+import type { StoredPhoto } from "./photo-response.ts";
+import { photoVersion, type PhotoSide } from "./photo-variants.ts";
+import { cardImageBucket } from "./photos.ts";
 import type { AlbumCard, AlbumSetSummary } from "./types";
 
 const OWNED = "OWNED";
@@ -14,8 +17,10 @@ type CardRow = QueryResultRow & {
   insertName: string | null;
   parallel: string | null;
   variation: string | null;
-  hasFront: boolean;
-  hasBack: boolean;
+  frontPath: string | null;
+  frontEtag: string | null;
+  backPath: string | null;
+  backEtag: string | null;
 };
 
 let pool: Pool | null = null;
@@ -78,9 +83,17 @@ function mapCard(row: CardRow): AlbumCard {
     insertName: row.insertName?.trim() ?? "",
     parallel: row.parallel?.trim() ?? "",
     variation: row.variation?.trim() ?? "",
-    hasFront: Boolean(row.hasFront),
-    hasBack: Boolean(row.hasBack),
+    frontVersion: row.frontPath
+      ? photoVersion(row.frontPath, row.frontEtag)
+      : null,
+    backVersion: row.backPath ? photoVersion(row.backPath, row.backEtag) : null,
   };
+}
+
+/** Storage's content hash for the photo in `column`. The bucket is always $1. */
+function etagOf(column: "frontImagePath" | "backImagePath"): string {
+  return `(SELECT o.metadata->>'eTag' FROM storage.objects o
+    WHERE o.bucket_id = $1 AND o.name = "Card"."${column}")`;
 }
 
 const CARD_SELECT = `
@@ -94,8 +107,10 @@ const CARD_SELECT = `
   "insertName",
   parallel,
   variation,
-  ("frontImagePath" IS NOT NULL AND "frontImagePath" <> '') AS "hasFront",
-  ("backImagePath" IS NOT NULL AND "backImagePath" <> '') AS "hasBack"
+  NULLIF(TRIM("frontImagePath"), '') AS "frontPath",
+  ${etagOf("frontImagePath")} AS "frontEtag",
+  NULLIF(TRIM("backImagePath"), '') AS "backPath",
+  ${etagOf("backImagePath")} AS "backEtag"
 `;
 
 export async function listOwnedYears(): Promise<number[]> {
@@ -125,8 +140,8 @@ export async function listOwnedCards(
   const result = await readQuery<CardRow>(
     `SELECT ${CARD_SELECT}
      FROM "Card"
-     WHERE status = $1 AND year = $2 AND "setName" = $3`,
-    [OWNED, year, setName],
+     WHERE status = $2 AND year = $3 AND "setName" = $4`,
+    [cardImageBucket(), OWNED, year, setName],
   );
   return result.rows.map(mapCard);
 }
@@ -135,23 +150,24 @@ export async function getOwnedCard(cardId: number): Promise<AlbumCard | null> {
   const result = await readQuery<CardRow>(
     `SELECT ${CARD_SELECT}
      FROM "Card"
-     WHERE status = $1 AND id = $2`,
-    [OWNED, cardId],
+     WHERE status = $2 AND id = $3`,
+    [cardImageBucket(), OWNED, cardId],
   );
   return result.rows[0] ? mapCard(result.rows[0]) : null;
 }
 
-export async function getOwnedCardImagePath(
+export async function getOwnedCardPhoto(
   cardId: number,
-  side: "front" | "back",
-): Promise<string | null> {
+  side: PhotoSide,
+): Promise<StoredPhoto | null> {
   const column = side === "front" ? "frontImagePath" : "backImagePath";
-  const result = await readQuery<{ path: string | null }>(
-    `SELECT "${column}" AS path
+  const result = await readQuery<{ path: string | null; etag: string | null }>(
+    `SELECT "${column}" AS path, ${etagOf(column)} AS etag
      FROM "Card"
-     WHERE status = $1 AND id = $2`,
-    [OWNED, cardId],
+     WHERE status = $2 AND id = $3`,
+    [cardImageBucket(), OWNED, cardId],
   );
-  const path = result.rows[0]?.path?.trim() ?? "";
-  return path || null;
+  const row = result.rows[0];
+  const path = row?.path?.trim();
+  return path ? { path, etag: row.etag } : null;
 }
