@@ -27,7 +27,8 @@ const UNCACHED = { "Cache-Control": "no-store" };
 
 /**
  * Keeps every pixel of the scan, so zooming in shows the same detail. AVIF
- * needs 4:4:4 color to keep small colored print crisp.
+ * needs 4:4:4 color to keep small colored print crisp. Effort 0 takes an eighth
+ * of the processor time of effort 3 for files about 7% larger at equal quality.
  */
 export function encodePhoto(
   bytes: ArrayBuffer,
@@ -36,7 +37,7 @@ export function encodePhoto(
   const image = sharp(bytes).rotate();
   return (
     format === "avif"
-      ? image.avif({ quality: 70, effort: 3, chromaSubsampling: "4:4:4" })
+      ? image.avif({ quality: 72, effort: 0, chromaSubsampling: "4:4:4" })
       : image.webp({ quality: 85, smartSubsample: true })
   ).toBuffer();
 }

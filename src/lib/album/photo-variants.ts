@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 export type PhotoSide = "front" | "back";
 
 /** Bump when the encoding changes, so cached photos get new addresses. */
-const ENCODING_REVISION = 2;
+const ENCODING_REVISION = 3;
 
 export type PhotoFormat = "avif" | "webp";
 
