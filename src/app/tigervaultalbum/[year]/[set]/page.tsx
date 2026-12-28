@@ -7,9 +7,13 @@ import {
 import { albumDataConfigured, listOwnedCards } from "@/lib/album/db";
 import { parseAlbumSort, sortAlbumCards } from "@/lib/album/sort";
 import { ALBUM_SORTS, type AlbumSort } from "@/lib/album/types";
+import { AlbumPhoto } from "../../album-photo";
 import styles from "../../album.module.css";
 
 export const dynamic = "force-dynamic";
+
+/** Two full rows on a desktop. Later photos load as they are scrolled to. */
+const EAGER_PHOTOS = 12;
 
 const SORT_LABELS: Record<AlbumSort, string> = {
   number: "Sort by number",
@@ -84,16 +88,18 @@ export default async function AlbumSetPage({
           })}
         </div>
         <div className={styles.cards}>
-          {cards.map((card) => (
+          {cards.map((card, index) => (
             <a
               key={card.id}
               className={styles.cardTile}
               href={albumCardPath(year, setName, card.id, sort)}
             >
-              {card.hasFront ? (
-                <img
-                  className={styles.photo}
-                  src={`/tigervaultalbum/photo/${card.id}/front`}
+              {card.frontVersion ? (
+                <AlbumPhoto
+                  cardId={card.id}
+                  side="front"
+                  version={card.frontVersion}
+                  loading={index < EAGER_PHOTOS ? "eager" : "lazy"}
                   alt={`${card.player} front`}
                 />
               ) : (

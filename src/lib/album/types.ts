@@ -19,8 +19,9 @@ export type AlbumCard = {
   insertName: string;
   parallel: string;
   variation: string;
-  hasFront: boolean;
-  hasBack: boolean;
+  /** Changes with the photo's content. Null when there is no photo. */
+  frontVersion: string | null;
+  backVersion: string | null;
 };
 
 export type AlbumSetSummary = {

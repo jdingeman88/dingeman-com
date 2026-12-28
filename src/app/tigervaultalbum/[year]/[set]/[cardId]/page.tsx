@@ -10,7 +10,9 @@ import {
   getOwnedCard,
   listOwnedCards,
 } from "@/lib/album/db";
+import type { PhotoSide } from "@/lib/album/photo-variants";
 import { parseAlbumSort, sortAlbumCards } from "@/lib/album/sort";
+import { AlbumPhoto } from "../../../album-photo";
 import styles from "../../../album.module.css";
 
 export const dynamic = "force-dynamic";
@@ -18,23 +20,19 @@ export const dynamic = "force-dynamic";
 function Photo({
   cardId,
   side,
-  available,
+  version,
   alt,
 }: {
   cardId: number;
-  side: "front" | "back";
-  available: boolean;
+  side: PhotoSide;
+  version: string | null;
   alt: string;
 }) {
-  if (!available) {
+  if (!version) {
     return <div className={styles.photoMissing}>The photo is not available</div>;
   }
   return (
-    <img
-      className={styles.photo}
-      src={`/tigervaultalbum/photo/${cardId}/${side}`}
-      alt={alt}
-    />
+    <AlbumPhoto cardId={cardId} side={side} version={version} alt={alt} />
   );
 }
 
@@ -123,7 +121,7 @@ export default async function AlbumCardPage({
             <Photo
               cardId={card.id}
               side="front"
-              available={card.hasFront}
+              version={card.frontVersion}
               alt={`${card.player} card front`}
             />
             <figcaption>Front</figcaption>
@@ -132,7 +130,7 @@ export default async function AlbumCardPage({
             <Photo
               cardId={card.id}
               side="back"
-              available={card.hasBack}
+              version={card.backVersion}
               alt={`${card.player} card back`}
             />
             <figcaption>Back</figcaption>
