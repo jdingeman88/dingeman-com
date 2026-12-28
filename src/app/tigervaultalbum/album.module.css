@@ -197,6 +197,10 @@
   padding: 0.75rem;
 }
 
+.picture {
+  display: contents;
+}
+
 .photo,
 .photoMissing {
   aspect-ratio: 2.5 / 3.5;

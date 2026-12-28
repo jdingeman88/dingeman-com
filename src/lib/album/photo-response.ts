@@ -1,13 +1,12 @@
 import sharp from "sharp";
 import {
-  DEFAULT_WIDTH,
+  FALLBACK_FORMAT,
   normalizeEtag,
-  parsePhotoWidth,
-  photoQuality,
+  parsePhotoFormat,
   photoUrl,
   photoVersion,
+  type PhotoFormat,
   type PhotoSide,
-  type PhotoWidth,
 } from "./photo-variants.ts";
 
 export type StoredPhoto = { path: string; etag: string | null };
@@ -26,15 +25,20 @@ const CACHED = {
 };
 const UNCACHED = { "Cache-Control": "no-store" };
 
-export function resizePhoto(
+/**
+ * Keeps every pixel of the scan, so zooming in shows the same detail. AVIF
+ * needs 4:4:4 color to keep small colored print crisp.
+ */
+export function encodePhoto(
   bytes: ArrayBuffer,
-  width: PhotoWidth,
+  format: PhotoFormat,
 ): Promise<Buffer> {
-  return sharp(bytes)
-    .rotate()
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: photoQuality(width), smartSubsample: true })
-    .toBuffer();
+  const image = sharp(bytes).rotate();
+  return (
+    format === "avif"
+      ? image.avif({ quality: 70, effort: 3, chromaSubsampling: "4:4:4" })
+      : image.webp({ quality: 85, smartSubsample: true })
+  ).toBuffer();
 }
 
 export async function albumPhotoResponse(
@@ -52,17 +56,17 @@ export async function albumPhotoResponse(
   if (!photo) return unavailable(404);
 
   const query = new URL(request.url).searchParams;
-  const width = parsePhotoWidth(query.get("w"));
+  const format = parsePhotoFormat(query.get("f"));
   const version = photoVersion(photo.path, photo.etag);
 
   // An undone crop can bring an old version back, so an old address must never
   // be cached with newer content.
-  if (!width || query.get("v") !== version) {
+  if (!format || query.get("v") !== version) {
     return new Response(null, {
       status: 307,
       headers: {
         ...UNCACHED,
-        Location: photoUrl(cardId, side, version, width ?? DEFAULT_WIDTH),
+        Location: photoUrl(cardId, side, version, format ?? FALLBACK_FORMAT),
       },
     });
   }
@@ -72,9 +76,9 @@ export async function albumPhotoResponse(
 
   let body: Buffer;
   try {
-    body = await resizePhoto(loaded.bytes, width);
+    body = await encodePhoto(loaded.bytes, format);
   } catch (error) {
-    console.error("Album photo could not be resized", { cardId, side, error });
+    console.error("Album photo could not be encoded", { cardId, side, error });
     return unavailable(502);
   }
 
@@ -83,7 +87,7 @@ export async function albumPhotoResponse(
   return new Response(new Uint8Array(body), {
     headers: {
       ...(matches ? CACHED : UNCACHED),
-      "Content-Type": "image/webp",
+      "Content-Type": `image/${format}`,
       "Content-Length": String(body.byteLength),
       "X-Content-Type-Options": "nosniff",
     },

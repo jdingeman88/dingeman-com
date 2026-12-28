@@ -5,9 +5,9 @@ import {
   setAlbumTitle,
 } from "@/lib/album/captions";
 import { albumDataConfigured, listOwnedCards } from "@/lib/album/db";
-import { gridPhoto } from "@/lib/album/photo-variants";
 import { parseAlbumSort, sortAlbumCards } from "@/lib/album/sort";
 import { ALBUM_SORTS, type AlbumSort } from "@/lib/album/types";
+import { AlbumPhoto } from "../../album-photo";
 import styles from "../../album.module.css";
 
 export const dynamic = "force-dynamic";
@@ -95,9 +95,10 @@ export default async function AlbumSetPage({
               href={albumCardPath(year, setName, card.id, sort)}
             >
               {card.frontVersion ? (
-                <img
-                  className={styles.photo}
-                  {...gridPhoto(card.id, "front", card.frontVersion)}
+                <AlbumPhoto
+                  cardId={card.id}
+                  side="front"
+                  version={card.frontVersion}
                   loading={index < EAGER_PHOTOS ? "eager" : "lazy"}
                   alt={`${card.player} front`}
                 />

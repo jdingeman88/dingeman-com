@@ -10,8 +10,9 @@ import {
   getOwnedCard,
   listOwnedCards,
 } from "@/lib/album/db";
-import { largePhoto, type PhotoSide } from "@/lib/album/photo-variants";
+import type { PhotoSide } from "@/lib/album/photo-variants";
 import { parseAlbumSort, sortAlbumCards } from "@/lib/album/sort";
+import { AlbumPhoto } from "../../../album-photo";
 import styles from "../../../album.module.css";
 
 export const dynamic = "force-dynamic";
@@ -31,11 +32,7 @@ function Photo({
     return <div className={styles.photoMissing}>The photo is not available</div>;
   }
   return (
-    <img
-      className={styles.photo}
-      {...largePhoto(cardId, side, version)}
-      alt={alt}
-    />
+    <AlbumPhoto cardId={cardId} side={side} version={version} alt={alt} />
   );
 }
 

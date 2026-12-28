@@ -6,12 +6,7 @@ import {
   type PhotoSource,
   type StoredPhoto,
 } from "./photo-response.ts";
-import {
-  gridPhoto,
-  largePhoto,
-  photoUrl,
-  photoVersion,
-} from "./photo-variants.ts";
+import { photoUrl, photoVersion } from "./photo-variants.ts";
 
 const PATH = "cards/7/front/processed/a.jpg";
 let scan: ArrayBuffer;
@@ -61,10 +56,10 @@ test("the address changes when a photo is overwritten under the same path", () =
   assert.equal(photoVersion(PATH, '"aaa"'), photoVersion(PATH, 'W/"aaa"'));
 });
 
-test("a current address sends a resized photo that can be kept", async () => {
+test("a current address sends every pixel of the scan and can be kept", async () => {
   const from = source({ path: PATH, etag: '"aaa"' });
   const response = await get(
-    photoUrl(7, "front", photoVersion(PATH, '"aaa"'), 400),
+    photoUrl(7, "front", photoVersion(PATH, '"aaa"'), "avif"),
     from,
   );
   assert.equal(response.status, 200);
@@ -74,34 +69,33 @@ test("a current address sends a resized photo that can be kept", async () => {
   );
   assert.ok(response.headers.get("vercel-cdn-cache-control"));
   const image = await sharp(await response.arrayBuffer()).metadata();
-  assert.equal(image.format, "webp");
-  assert.equal(image.width, 400);
-  assert.equal(image.height, 550);
+  assert.equal(response.headers.get("content-type"), "image/avif");
+  assert.deepEqual([image.width, image.height], [1600, 2200]);
 });
 
 test("an old or unversioned address goes to the current photo and is not kept", async () => {
   const from = source({ path: PATH, etag: '"bbb"' });
   const current = photoVersion(PATH, '"bbb"');
-  const old = photoUrl(7, "front", photoVersion(PATH, '"aaa"'), 400);
-  for (const [url, width] of [
-    [old, 400],
-    ["/tigervaultalbum/photo/7/front", 1200],
-    [`/tigervaultalbum/photo/7/front?v=${current}&w=5000`, 1200],
-    [`/tigervaultalbum/photo/7/front?v=${current}&w=toString`, 1200],
+  const old = photoUrl(7, "front", photoVersion(PATH, '"aaa"'), "avif");
+  for (const [url, format] of [
+    [old, "avif"],
+    ["/tigervaultalbum/photo/7/front", "webp"],
+    [`/tigervaultalbum/photo/7/front?v=${current}&f=png`, "webp"],
+    [`/tigervaultalbum/photo/7/front?v=${current}&w=400`, "webp"],
   ] as const) {
     const response = await get(url, from);
     assert.equal(response.status, 307);
     assert.equal(response.headers.get("cache-control"), "no-store");
     assert.equal(
       response.headers.get("location"),
-      photoUrl(7, "front", current, width),
+      photoUrl(7, "front", current, format),
     );
   }
   assert.equal(from.loads, 0);
 });
 
 test("bytes that do not match the address are never kept", async () => {
-  const url = photoUrl(7, "front", photoVersion(PATH, '"bbb"'), 400);
+  const url = photoUrl(7, "front", photoVersion(PATH, '"bbb"'), "avif");
   const stale = await get(
     url,
     source({ path: PATH, etag: '"bbb"' }, scan, '"aaa"'),
@@ -111,15 +105,15 @@ test("bytes that do not match the address are never kept", async () => {
   assert.equal(stale.headers.get("vercel-cdn-cache-control"), null);
 
   const unknown = await get(
-    photoUrl(7, "front", photoVersion(PATH, null), 400),
+    photoUrl(7, "front", photoVersion(PATH, null), "avif"),
     source({ path: PATH, etag: null }),
   );
   assert.equal(unknown.headers.get("cache-control"), "no-store");
 });
 
-test("camera orientation is applied and small scans are not enlarged", async () => {
+test("camera orientation is applied without changing the pixel count", async () => {
   const response = await get(
-    photoUrl(7, "front", photoVersion(PATH, '"aaa"'), 1600),
+    photoUrl(7, "front", photoVersion(PATH, '"aaa"'), "avif"),
     source({ path: PATH, etag: '"aaa"' }, await jpeg(700, 500, 6)),
   );
   const image = await sharp(await response.arrayBuffer()).metadata();
@@ -127,7 +121,7 @@ test("camera orientation is applied and small scans are not enlarged", async () 
 });
 
 test("missing, invalid and unreadable photos are not kept", async () => {
-  const url = photoUrl(7, "front", photoVersion(PATH, '"aaa"'), 400);
+  const url = photoUrl(7, "front", photoVersion(PATH, '"aaa"'), "avif");
   const photo = { path: PATH, etag: '"aaa"' };
   const broken = new TextEncoder().encode("not a photo").buffer as ArrayBuffer;
   const cases: [Promise<Response>, number][] = [
@@ -144,9 +138,13 @@ test("missing, invalid and unreadable photos are not kept", async () => {
   }
 });
 
-test("the grid and large view offer sizes for high-density screens", () => {
-  const grid = gridPhoto(7, "front", "v1");
-  assert.match(grid.srcSet, /w=400 400w, .*w=960 960w$/);
-  const large = largePhoto(7, "back", "v1");
-  assert.match(large.srcSet, /w=1200 1200w, .*w=1600 1600w$/);
+test("a browser without AVIF gets the same pixels as WebP", async () => {
+  const response = await get(
+    photoUrl(7, "front", photoVersion(PATH, '"aaa"'), "webp"),
+    source({ path: PATH, etag: '"aaa"' }),
+  );
+  const image = await sharp(await response.arrayBuffer()).metadata();
+  assert.equal(response.headers.get("content-type"), "image/webp");
+  assert.equal(image.format, "webp");
+  assert.deepEqual([image.width, image.height], [1600, 2200]);
 });

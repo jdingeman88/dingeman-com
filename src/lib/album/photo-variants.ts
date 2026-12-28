@@ -3,37 +3,15 @@ import { createHash } from "node:crypto";
 export type PhotoSide = "front" | "back";
 
 /** Bump when the encoding changes, so cached photos get new addresses. */
-const ENCODING_REVISION = 1;
+const ENCODING_REVISION = 2;
 
-const WIDTH_QUALITY = {
-  400: 80,
-  640: 80,
-  960: 80,
-  1200: 82,
-  1600: 82,
-} as const;
+export type PhotoFormat = "avif" | "webp";
 
-export type PhotoWidth = keyof typeof WIDTH_QUALITY;
+/** WebP is only for browsers that cannot show AVIF. */
+export const FALLBACK_FORMAT: PhotoFormat = "webp";
 
-export const DEFAULT_WIDTH: PhotoWidth = 1200;
-
-const GRID_WIDTHS: PhotoWidth[] = [400, 640, 960];
-const LARGE_WIDTHS: PhotoWidth[] = [640, 960, 1200, 1600];
-
-// These follow the column math of .cards and .pair in album.module.css.
-export const GRID_SIZES =
-  "(max-width: 403px) calc(100vw - 66px), (max-width: 591px) calc(50vw - 52px), (max-width: 779px) calc(33.3vw - 47px), 198px";
-export const LARGE_SIZES =
-  "(max-width: 720px) calc(100vw - 42px), (max-width: 1224px) calc(50vw - 31px), 582px";
-
-export function parsePhotoWidth(value: string | null): PhotoWidth | null {
-  return value && Object.hasOwn(WIDTH_QUALITY, value)
-    ? (Number(value) as PhotoWidth)
-    : null;
-}
-
-export function photoQuality(width: PhotoWidth): number {
-  return WIDTH_QUALITY[width];
+export function parsePhotoFormat(value: string | null): PhotoFormat | null {
+  return value === "avif" || value === "webp" ? value : null;
 }
 
 export function normalizeEtag(etag: string | null | undefined): string | null {
@@ -56,36 +34,7 @@ export function photoUrl(
   cardId: number,
   side: PhotoSide,
   version: string,
-  width: PhotoWidth,
+  format: PhotoFormat,
 ): string {
-  return `/tigervaultalbum/photo/${cardId}/${side}?v=${version}&w=${width}`;
-}
-
-function photoSources(
-  cardId: number,
-  side: PhotoSide,
-  version: string,
-  widths: PhotoWidth[],
-  fallback: PhotoWidth,
-) {
-  return {
-    src: photoUrl(cardId, side, version, fallback),
-    srcSet: widths
-      .map((width) => `${photoUrl(cardId, side, version, width)} ${width}w`)
-      .join(", "),
-  };
-}
-
-export function gridPhoto(cardId: number, side: PhotoSide, version: string) {
-  return {
-    ...photoSources(cardId, side, version, GRID_WIDTHS, 400),
-    sizes: GRID_SIZES,
-  };
-}
-
-export function largePhoto(cardId: number, side: PhotoSide, version: string) {
-  return {
-    ...photoSources(cardId, side, version, LARGE_WIDTHS, DEFAULT_WIDTH),
-    sizes: LARGE_SIZES,
-  };
+  return `/tigervaultalbum/photo/${cardId}/${side}?v=${version}&f=${format}`;
 }
